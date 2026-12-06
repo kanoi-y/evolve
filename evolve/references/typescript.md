@@ -1,0 +1,11 @@
+# TypeScript guide
+
+Discover `package.json`, lockfiles, workspace config, tsconfig, lint/test configs and CI. Prefer existing package manager scripts. Avoid `npx` that silently fetches unknown packages. Use the relevant workspace rather than assuming monorepo root scripts cover all packages.
+
+- Existing ESLint config: inspect flat/legacy config and rule options; use an existing scoped rule if sufficient. For custom rules, use the project's existing ESLint/typescript-eslint setup and RuleTester or equivalent, with valid and invalid fixtures. Verify real lint discovery and configured severity. Biome or other lint tools: reuse supported configuration; don't assume arbitrary plugin capability. Prefer a small existing-tool-compatible architecture test when appropriate.
+- Dependency boundaries: account for TS path aliases, relative paths, re-exports and dynamic imports only as required by the intended scope. Test explicit exceptions; do not overclaim detection of all indirect access.
+- Regression tests: use Vitest/Jest or existing framework, match test convention and realistic public behavior. Reproduce failure before fix, run the same assertion after. Use existing Playwright/integration tests for cross-boundary behavior when appropriate; don't require new tooling.
+- Type constraints: prefer existing strict types, validated input and schema patterns. Check bad/good compile fixtures with actual compiler diagnostics, not casts that bypass the constraint. Do not change global strictness or public contracts silently.
+- Examples of commands only if already configured: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm exec vitest run path/to/test`. Use actual repository commands, non-watch mode, appropriate workspace and installed tools.
+
+Example: resolved review says UI components must not import the database client. Confirm the project's architecture first. A scoped `no-restricted-imports` rule may suffice for direct static imports if those are the intended scope. Include invalid UI import, valid repository import and path-alias/relative variants relevant to the rule; use a dependency-resolving check if simple configuration cannot enforce the stated invariant. Record limitations and actual diagnostic ID. Do not ban all DB imports across the repository.
