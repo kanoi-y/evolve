@@ -52,7 +52,3 @@ gh skill install kanoi-y/evolve evolve --agent claude-code --scope project
 - [`evolve/SKILL.md`](evolve/SKILL.md) はスキルの起点です。
 - [`evolve/references/`](evolve/references/) には調査、検証、言語別の手順と [受け入れシナリオ](evolve/references/acceptance.md) が入っています。
 - [`evolve/assets/`](evolve/assets/) には記録用テンプレートと、任意で使える [プロジェクト指示の追記例](evolve/assets/project-instructions.md) が入っています。
-
-## 初期版の制限
-
-v0.1.0 は指示文と参照ファイルで構成されます。専用 CLI、外部 LLM API、サーバー、追加の GitHub Actions は不要です。実プロジェクトでの評価と、Codex・Claude Code 上での動作検証は未実施です。検証に必要な証拠や隔離環境が足りない場合は、判定を保留します。
