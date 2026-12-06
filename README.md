@@ -4,32 +4,26 @@ Evolve は、解決済みの PR レビュー、バグ修正、CI の失敗から
 
 ## インストール
 
-まず、対象プロジェクトとは別の場所にリポジトリを取得します。
+[`gh skill install` に対応した GitHub CLI](https://cli.github.com/manual/gh_skill_install) を使います。導入先の Git リポジトリで、使うエージェントに合わせて実行してください。
 
 ```sh
-git clone https://github.com/kanoi-y/evolve.git evolve-source
+# Codex
+gh skill install kanoi-y/evolve evolve --agent codex --scope project
+
+# Claude Code
+gh skill install kanoi-y/evolve evolve --agent claude-code --scope project
 ```
 
-取得した `evolve-source/evolve/` ディレクトリを丸ごと、使うツールと適用範囲に応じて以下の場所にコピーします。既に同名のスキルがある場合は、上書き前に内容を比較してください。
+すべてのプロジェクトで使う場合は、`--scope project` を `--scope user` に変更します。インストール後、対象プロジェクトで新しいセッションを開始してください。
+
+### 手動インストール
+
+リポジトリをクローンし、[`evolve/`](evolve/) ディレクトリを参照ファイルごとコピーします。既に同名のスキルがある場合は、上書き前に内容を比較してください。
 
 | ツール | プロジェクト単位 | ユーザー単位 |
 | --- | --- | --- |
 | Codex | `.agents/skills/evolve/` | `~/.agents/skills/evolve/` |
 | Claude Code | `.claude/skills/evolve/` | `~/.claude/skills/evolve/` |
-
-例えば、取得先の親ディレクトリで以下を実行すると、Codex のユーザー単位で導入できます。既存のディレクトリやシンボリックリンクは上書きしません。
-
-```sh
-evolve_destination="$HOME/.agents/skills/evolve"
-if [ ! -e "$evolve_destination" ] && [ ! -L "$evolve_destination" ]; then
-  mkdir -p "$(dirname "$evolve_destination")" &&
-    cp -R evolve-source/evolve "$evolve_destination"
-else
-  printf '%s\n' "既存の Evolve があります: $evolve_destination"
-fi
-```
-
-対象プロジェクトを開いて新しいセッションを開始します。インストール先の仕様は [Codex の導入例](https://developers.openai.com/api/reference/cli) と [Claude Code のスキル文書](https://code.claude.com/docs/en/skills) を参照してください。
 
 ## 最初の実行
 
